@@ -1,0 +1,34 @@
+<%- include('partials/head', { appClass: 'no-nav auth', authPage: true }) %>
+<div class="auth-wrap">
+<aside class="auth-brand">
+  <%- include('partials/logo') %>
+  <p>Eat smart. Live healthy.</p>
+  <ul><li>Healthy meals from top restaurants</li><li>Calories & nutrition for every dish</li><li>Daily calorie tracker</li></ul>
+</aside>
+<section class="auth-form">
+<div class="topbar"><a href="/" class="icon-btn" aria-label="Back"><%- icon('back') %></a></div>
+<h1>Member Login</h1>
+<p class="sub">Log in to your account</p>
+
+<% if (error) { %><div class="alert error" role="alert"><%= error %></div><% } %>
+<% if (info) { %><div class="alert info"><%= info %></div><% } %>
+
+<form method="post" action="/login" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label class="caps-label" for="email">Email address</label>
+  <input class="input" type="email" id="email" name="email" placeholder="name@example.com" value="<%= email %>" autocomplete="username" required maxlength="254">
+  <label class="caps-label" for="password">Password</label>
+  <%- include('partials/pwfield', { id: 'password', name: 'password', auto: 'current-password' }) %>
+  <div class="row-right"><a href="/forgot-password" class="blue">Forgot Password?</a></div>
+  <button class="btn primary block" type="submit">Log In</button>
+</form>
+
+<div class="divider">OR CONTINUE WITH</div>
+<div class="stack">
+  <a href="/oauth/google" class="btn outline block caps"><%- icon('google', 'sm') %> Continue with Google</a>
+  <a href="/oauth/facebook" class="btn fb block caps"><%- icon('facebook') %> Continue with Facebook</a>
+</div>
+<p class="bottom-link">Not a member yet? <a href="/signup">Sign up</a></p>
+</section>
+</div>
+<%- include('partials/foot') %>

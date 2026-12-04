@@ -1,0 +1,65 @@
+<%- include('partials/head', { nav: 'tracker' }) %>
+<%
+  const C = 2 * Math.PI * 90;
+  const frac = Math.max(0, Math.min(1, remaining / goal));
+%>
+<div class="tracker-top">
+  <span class="blue"><%- icon('calendar') %> Today</span>
+  <span class="t">Calorie Tracker</span>
+  <a href="/tracker?edit=1">Edit <%- icon('pencil', 'sm') %></a>
+</div>
+
+<% if (editGoal) { %>
+<form method="post" action="/tracker/goal" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label class="caps-label" for="goal">Daily calorie goal (kcal)</label>
+  <div class="search-row">
+    <input class="input" id="goal" name="goal" type="number" min="1000" max="6000" value="<%= goal %>" required>
+    <button class="btn primary" type="submit">Save</button>
+  </div>
+</form>
+<% } %>
+
+<div class="tracker-layout">
+<div class="cal-card mt12">
+  <h3>Calories Remaining</h3>
+  <div class="ring">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#e3e9f6" stroke-width="12"/>
+      <circle cx="100" cy="100" r="90" fill="none" stroke="<%= remaining < 0 ? '#b42318' : '#1f4fdc' %>" stroke-width="12" stroke-linecap="round"
+        stroke-dasharray="<%= C.toFixed(2) %>" stroke-dashoffset="<%= (C * (1 - frac)).toFixed(2) %>"/>
+    </svg>
+    <div class="lbl"><b><%= fmt(remaining) %></b><small><%= remaining < 0 ? 'OVER GOAL' : 'REMAINING' %></small></div>
+  </div>
+  <div class="equation">
+    <div><b><%= fmt(goal) %></b><small>goal</small></div><span class="op">−</span>
+    <div><b><%= fmt(eaten) %></b><small>food</small></div><span class="op">=</span>
+    <div><b class="blue"><%= fmt(remaining) %></b><small>remaining</small></div>
+  </div>
+</div>
+
+<div class="meals">
+<% meals.forEach(m => { %>
+  <div class="meal-block">
+  <div class="meal">
+    <img src="<%= m.image %>" alt="">
+    <div class="shade"></div>
+    <div class="txt">
+      <div><strong><%= m.label %></strong><span>Recommended: <%= m.rec %> kcal</span></div>
+      <a class="pill-add" href="/tracker/add?meal=<%= m.key %>"><%- icon('plusCircle', 'sm') %> ADD</a>
+    </div>
+  </div>
+  <% if (m.logs.length) { %>
+  <ul class="log-list">
+    <% m.logs.forEach(l => { %>
+      <li><span><%= l.name %> · <b><%= l.calories %></b> kcal</span>
+        <form method="post" action="/tracker/delete/<%= l.id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="x-btn" aria-label="Remove <%= l.name %>">×</button></form>
+      </li>
+    <% }) %>
+  </ul>
+  <% } %>
+  </div>
+<% }) %>
+</div>
+</div>
+<%- include('partials/foot', { nav: 'tracker' }) %>

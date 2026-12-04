@@ -1,0 +1,20 @@
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <button class="icon-btn nav-burger" type="button" data-open-drawer aria-label="Open menu"><%- icon('menu') %></button>
+    <a href="/home" class="nav-logo" aria-label="Se7Tak home"><%- include('logo', { logoClass: 'small' }) %></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/home" class="<%= path === '/home' ? 'active' : '' %>">Home</a>
+      <a href="/category/burgers" class="<%= /^\/(category|restaurant|dish)/.test(path) ? 'active' : '' %>">Restaurants</a>
+      <a href="/tracker" class="<%= path.startsWith('/tracker') ? 'active' : '' %>">Calorie Tracker</a>
+      <a href="/orders" class="<%= path.startsWith('/orders') ? 'active' : '' %>">Orders</a>
+      <% if (currentUser.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+    </nav>
+    <form class="nav-search" method="get" action="/home" role="search">
+      <span class="input-icon"><%- icon('search', 'sm') %></span>
+      <input type="search" name="q" placeholder="Search healthy recipes..." maxlength="50" aria-label="Search">
+    </form>
+    <a href="/cart" class="nav-cart <%= /^\/(cart|checkout)/.test(path) ? 'active' : '' %>" aria-label="Cart"><%- icon('cart') %><% if (locals.cartCount) { %><span class="count"><%= cartCount %></span><% } %></a>
+    <%- include('avatar') %>
+  </div>
+</header>
+<%- include('drawer') %>

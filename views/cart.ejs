@@ -1,0 +1,50 @@
+<%- include('partials/head', { nav: 'cart' }) %>
+<div class="topbar"><%- include('partials/back', { backHref: cart.restaurant ? '/restaurant/' + cart.restaurant.id : '/home' }) %><div class="title blue">Cart</div><div class="spacer"></div></div>
+
+<% if (!cart.items.length) { %>
+  <div class="empty"><%- icon('cart') %><h2>Your cart is empty</h2><p>Add something healthy and delicious.</p><a href="/home" class="btn primary">Browse food</a></div>
+<% } else { %>
+  <div class="two-col">
+  <div>
+  <span class="caps-label blue">Ordering from</span>
+  <h1><%= cart.restaurant.name %></h1>
+  <div class="mt-items">
+  <% cart.items.forEach(i => { %>
+    <div class="cart-item">
+      <div class="thumb"><img src="<%= i.image %>" alt=""></div>
+      <div class="info">
+        <div class="top"><span><%= i.name %></span><b>EGP <%= fmt(i.price * i.qty) %></b></div>
+        <% if (i.note) { %><small class="muted">Note: <%= i.note %></small><% } %>
+        <div class="qty">
+          <form method="post" action="/cart/item/<%= i.id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="action" value="dec"><button class="circle" aria-label="Decrease"><%- icon('minus', 'sm') %></button></form>
+          <span><%= i.qty %></span>
+          <form method="post" action="/cart/item/<%= i.id %>"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="action" value="inc"><button class="circle filled" aria-label="Increase"><%- icon('plus', 'sm') %></button></form>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+  </div>
+
+  </div>
+  <form method="post" action="/cart" class="side-panel">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="caps-label" for="note">Any special request?</label>
+    <textarea class="input" id="note" name="note" maxlength="300" placeholder="e.g. No onions, extra dressing..."><%= note %></textarea>
+
+    <div class="voucher">
+      <input name="voucher" placeholder="Enter voucher code" maxlength="15" value="<%= cart.voucher ? cart.voucher.code : '' %>" aria-label="Voucher code">
+      <button type="submit" name="action" value="voucher">APPLY</button>
+    </div>
+
+    <div class="summary">
+      <span class="caps-label">Order summary</span>
+      <div class="row"><span>Subtotal</span><span>EGP <%= fmt(cart.subtotal) %></span></div>
+      <% if (cart.discount) { %><div class="row discount"><span>Voucher <%= cart.voucher.code %> (-<%= cart.voucher.percent %>%)</span><span>- EGP <%= fmt(cart.discount) %></span></div><% } %>
+      <div class="row"><span>Delivery Fee</span><span>EGP <%= fmt(cart.fee) %></span></div>
+      <div class="total"><span>Total Amount</span><b>EGP <%= fmt(cart.total) %></b></div>
+    </div>
+    <button class="btn primary block" type="submit" name="action" value="checkout">Check out <%- icon('arrowRight') %></button>
+  </form>
+  </div>
+<% } %>
+<%- include('partials/foot', { nav: 'cart' }) %>

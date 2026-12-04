@@ -1,0 +1,22 @@
+<%- include('partials/head', { nav: 'profile' }) %>
+<div class="topbar"><%- include('partials/back', { backHref: '/orders' }) %><div class="title left">Order #<%= order.id %></div></div>
+<div class="narrow">
+<span class="caps-label blue">Ordered from</span>
+<h1><%= order.restaurant %></h1>
+<p class="muted"><%= fmtDate(order.created_at) %> • <span class="tag"><%= order.status %></span></p>
+<div class="card">
+  <% items.forEach(i => { %><div class="kv"><span><%= i.qty %> × <%= i.name %></span><span>EGP <%= fmt(i.price * i.qty) %></span></div><% }) %>
+  <div class="kv"><span>Subtotal</span><span>EGP <%= money(order.subtotal) %></span></div>
+  <% if (order.discount) { %><div class="kv"><span>Discount <%= order.voucher %></span><span>- EGP <%= money(order.discount) %></span></div><% } %>
+  <div class="kv"><span>Delivery fee</span><span>EGP <%= money(order.delivery_fee) %></span></div>
+  <div class="kv"><b>Total</b><b class="blue">EGP <%= money(order.total) %></b></div>
+  <div class="kv"><span>Payment</span><span><%= payments[order.payment_method] || order.payment_method %></span></div>
+</div>
+<h3>Special request</h3>
+<div class="note-box"><%= order.special_request || 'None' %></div>
+<div class="two mt12">
+  <a class="btn outline" href="/orders/<%= order.id %>/status">Status</a>
+  <form method="post" action="/orders/<%= order.id %>/reorder"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn primary" type="submit">Reorder</button></form>
+</div>
+</div>
+<%- include('partials/foot', { nav: 'profile' }) %>

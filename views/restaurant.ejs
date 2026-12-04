@@ -1,0 +1,46 @@
+<%- include('partials/head', { nav: 'home' }) %>
+<div class="topbar">
+  <%- include('partials/back', { backHref: '/category/' + r.category }) %>
+  <div class="title left"><%= r.name %></div>
+  <a href="#about" class="icon-btn dark" aria-label="Restaurant info"><%- icon('info') %></a>
+</div>
+
+<% if (offers.length) { %>
+<div class="section-head"><h2>Special Offers</h2><span class="link-caps">View all</span></div>
+<div class="offers">
+  <% offers.forEach(o => { %>
+    <div class="offer">
+      <img src="<%= o.image %>" alt="">
+      <div class="shade"></div>
+      <div class="txt"><span class="badge <%= o.badge_style === 'orange' ? 'orange' : '' %>"><%= o.badge %></span><strong><%= o.title %></strong><span><%= o.subtitle %></span></div>
+    </div>
+  <% }) %>
+</div>
+<% } %>
+
+<h2>Menu</h2>
+<p class="sub">Selected signature dishes from the kitchen</p>
+<div class="menu-grid">
+<% dishes.forEach(d => { %>
+  <div class="menu-row">
+    <a href="/dish/<%= d.id %>" class="thumb"><img src="<%= d.image %>" alt="<%= d.name %>" loading="lazy"></a>
+    <div class="info">
+      <a href="/dish/<%= d.id %>"><%= d.name %></a>
+      <div class="stars"><%- icon('star', 'xs') %> <%= Number(d.rating).toFixed(1) %></div>
+      <div class="price"><%= d.price %> EGP</div>
+    </div>
+    <form method="post" action="/cart/add">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="dish_id" value="<%= d.id %>">
+      <input type="hidden" name="qty" value="1">
+      <input type="hidden" name="back" value="/restaurant/<%= r.id %>">
+      <button class="add-btn" type="submit" aria-label="Add <%= d.name %> to cart"><%- icon('plus') %></button>
+    </form>
+  </div>
+<% }) %>
+</div>
+<div class="card mt12" id="about">
+  <strong><%= r.name %></strong>
+  <p class="muted"><%= r.tagline %> • Delivery <%= r.eta %> • Rating <%= r.rating.toFixed(1) %></p>
+</div>
+<%- include('partials/foot', { nav: 'home' }) %>

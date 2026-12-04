@@ -1,0 +1,28 @@
+<%- include('partials/head', { nav: 'tracker' }) %>
+<div class="topbar"><%- include('partials/back', { backHref: '/tracker' }) %><div class="title">Add to <%= meal.label %></div><div class="spacer"></div></div>
+
+<div class="narrow">
+<form method="post" action="/tracker/add" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="meal" value="<%= meal.key %>">
+  <label class="caps-label" for="dish">Pick a dish from Se7Tak</label>
+  <select class="input" id="dish" name="dish_id" required>
+    <% dishes.forEach(d => { %><option value="<%= d.id %>"><%= d.name %> — <%= d.calories %> kcal</option><% }) %>
+  </select>
+  <div class="row-right"></div>
+  <button class="btn primary block" type="submit">Add dish</button>
+</form>
+
+<div class="divider">OR ADD YOUR OWN</div>
+<form method="post" action="/tracker/add" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="meal" value="<%= meal.key %>">
+  <label class="caps-label" for="fname">Food name</label>
+  <input class="input" id="fname" name="name" maxlength="60" required placeholder="e.g. Boiled eggs">
+  <label class="caps-label" for="kcal">Calories (kcal)</label>
+  <input class="input" id="kcal" name="calories" type="number" min="1" max="3000" required placeholder="150">
+  <div class="row-right"></div>
+  <button class="btn outline block" type="submit">Add food</button>
+</form>
+</div>
+<%- include('partials/foot', { nav: 'tracker' }) %>

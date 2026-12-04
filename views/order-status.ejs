@@ -1,0 +1,43 @@
+<%- include('partials/head', { nav: 'cart' }) %>
+<div class="topbar"><%- include('partials/back', { backHref: '/orders' }) %><div class="title">Order Status</div><%- include('partials/avatar') %></div>
+
+<div class="narrow">
+<div class="center status-head">
+  <h1>Enjoy your order</h1>
+  <span class="blue"><%= order.restaurant %></span>
+  <span class="muted">Order delivered • <%= fmtTime(order.created_at) %></span>
+</div>
+
+<div class="driver">
+  <div class="pic">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="11" fill="#f2c7a5"/><path d="M21 20c0-8 5-12 11-12s11 4 11 12c-2-4-6-6-11-6s-9 2-11 6z" fill="#4a2e1f"/><path d="M12 60c0-13 9-21 20-21s20 8 20 21z" fill="#e8692b"/><path d="M28 39l4 10 4-10z" fill="#2b2f3a"/><rect x="18" y="46" width="6" height="3" fill="#f6d34b"/><rect x="40" y="46" width="6" height="3" fill="#f6d34b"/></svg>
+    <span class="ok"><%- icon('check', 'xs') %></span>
+  </div>
+  <div class="who">
+    <div><b>John</b><span><%- icon('star', 'xs fill') %> 4.9</span></div>
+    <small>was your delivery for today</small>
+  </div>
+  <a class="chat" href="/help" aria-label="Message driver"><%- icon('chat') %></a>
+</div>
+
+<div class="timebox"><%- icon('timer') %><small>TIME TAKEN</small><b><%= order.minutes %> mins</b></div>
+
+<% if (order.rating) { %>
+  <div class="rated" aria-label="Rated <%= order.rating %> stars"><% for (let s = 1; s <= 5; s++) { %><%- s <= order.rating ? icon('star') : '' %><% } %></div>
+  <p class="center muted">Thanks for your rating!</p>
+<% } else { %>
+  <button class="btn primary block" type="button" data-show-rate>Rate Order</button>
+  <form id="rate-form" class="hidden" method="post" action="/orders/<%= order.id %>/rate">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="rate-stars">
+      <% for (let s = 5; s >= 1; s--) { %><input type="radio" id="s<%= s %>" name="rating" value="<%= s %>"><label for="s<%= s %>" aria-label="<%= s %> stars"><%- icon('star') %></label><% } %>
+    </div>
+    <button class="btn primary block" type="submit">Submit rating</button>
+  </form>
+<% } %>
+<form method="post" action="/orders/<%= order.id %>/reorder" class="mt12">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button class="btn outline block" type="submit">Order Again</button>
+</form>
+</div>
+<%- include('partials/foot', { nav: 'cart' }) %>

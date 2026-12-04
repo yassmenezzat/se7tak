@@ -1,0 +1,42 @@
+<%- include('partials/head', { nav: 'profile' }) %>
+<div class="topbar"><%- include('partials/back', { backHref: '/profile' }) %><div class="title left"><%= title %></div></div>
+
+<div class="narrow">
+<% if (kind === 'vouchers') { %>
+  <p class="sub">Use these codes in your cart.</p>
+  <% vouchers.forEach(vc => { %>
+    <div class="card"><span class="code-chip"><%= vc.code %></span><p><b><%= vc.percent %>% off</b> — <%= vc.description %></p></div>
+  <% }) %>
+<% } else if (kind === 'rewards') { %>
+  <div class="card center">
+    <p class="muted">Your Se7Tak points</p>
+    <div class="points"><%= points %></div>
+    <p class="muted">from <%= orders %> order(s) · 1 point for every 10 EGP</p>
+  </div>
+  <div class="card"><b>500 points</b> = free delivery for a month 🚚</div>
+  <div class="card"><b>1000 points</b> = 100 EGP voucher 🎁</div>
+<% } else if (kind === 'help') { %>
+  <details><summary>Where is my order?</summary><p>Open Profile → Your order → Status to see your delivery.</p></details>
+  <details><summary>How do I use a voucher?</summary><p>Enter the code in the cart and press APPLY.</p></details>
+  <details><summary>My account is locked</summary><p>After 5 wrong passwords your account is locked for 15 minutes for your protection. Wait, or reset your password.</p></details>
+  <details><summary>How is my data protected?</summary><p>Passwords are hashed with bcrypt, all traffic should be served over HTTPS, and we never store card numbers.</p></details>
+  <div class="card mt12">Still need help? Email <b class="blue">support@se7tak.com</b></div>
+<% } else { %>
+  <div class="card center"><%- include('partials/logo', { logoClass: 'small' }) %><p class="muted">Version 1.0.0</p></div>
+  <div class="card">
+    <p>Se7Tak helps you order healthy food and track your daily calories in one place.</p>
+    <b>Security features</b>
+    <ul class="feature-list">
+      <li>Hashed passwords (bcrypt) &amp; strong password policy</li>
+      <li>Login rate limiting &amp; account lockout</li>
+      <li>CSRF tokens on every form</li>
+      <li>Secure, HttpOnly, SameSite session cookies</li>
+      <li>Content-Security-Policy &amp; secure HTTP headers</li>
+      <li>Role-based access control</li>
+      <li>Secure image upload validation</li>
+      <li>Security logging &amp; monitoring</li>
+    </ul>
+  </div>
+<% } %>
+</div>
+<%- include('partials/foot', { nav: 'profile' }) %>

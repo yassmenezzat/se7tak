@@ -1,0 +1,31 @@
+<%- include('../partials/head', { appClass: 'wide' }) %>
+<%- include('_nav', { active: 'dishes' }) %>
+<h1>Dishes</h1>
+<div class="card">
+  <h3>Add a dish (secure image upload)</h3>
+  <form method="post" action="/admin/dishes" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="form-grid">
+      <div><label for="r">Restaurant</label><select class="input" id="r" name="restaurant_id" required><% restaurants.forEach(r => { %><option value="<%= r.id %>"><%= r.name %></option><% }) %></select></div>
+      <div><label for="n">Name</label><input class="input" id="n" name="name" maxlength="60" required></div>
+      <div><label for="p">Price (EGP)</label><input class="input" id="p" name="price" type="number" step="0.01" min="1" max="10000" required></div>
+      <div><label for="c">Calories</label><input class="input" id="c" name="calories" type="number" min="0" max="5000" required></div>
+      <div><label for="f">Fat (g)</label><input class="input" id="f" name="fat" type="number" min="0" max="500" value="0"></div>
+      <div><label for="pr">Protein (g)</label><input class="input" id="pr" name="protein" type="number" min="0" max="500" value="0"></div>
+    </div>
+    <label class="caps-label" for="d">Description</label>
+    <textarea class="input" id="d" name="description" maxlength="300"></textarea>
+    <label class="caps-label" for="img">Image (JPG / PNG / WEBP, max 2 MB)</label>
+    <input class="input" id="img" type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+    <div class="row-right"><button class="btn primary" type="submit"><%- icon('upload', 'sm') %> Add dish</button></div>
+  </form>
+</div>
+<h2>All dishes</h2>
+<div class="table-wrap"><table>
+  <tr><th></th><th>#</th><th>Name</th><th>Restaurant</th><th>Price</th><th>kcal</th><th></th></tr>
+  <% dishes.forEach(d => { %>
+  <tr><td><img class="thumb-sm" src="<%= d.image %>" alt=""></td><td><%= d.id %></td><td><%= d.name %></td><td><%= d.restaurant %></td><td><%= d.price %> EGP</td><td><%= d.calories %></td>
+    <td><form method="post" action="/admin/dishes/<%= d.id %>/delete" data-confirm="Delete <%= d.name %>?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn small danger"><%- icon('trash', 'sm') %></button></form></td></tr>
+  <% }) %>
+</table></div>
+<%- include('../partials/foot') %>

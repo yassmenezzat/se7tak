@@ -1,0 +1,16 @@
+<%- include('../partials/head', { appClass: 'wide' }) %>
+<%- include('_nav', { active: 'logs' }) %>
+<h1>Security logs</h1>
+<p class="sub">Live view of <span class="mono">logs/security.log</span> (newest first, max 400). Passwords and tokens are never logged.</p>
+<div class="admin-nav">
+  <a href="/admin/logs" class="<%= !level ? 'active' : '' %>">All</a>
+  <% ['INFO','WARN','ALERT','ERROR'].forEach(lv => { %><a href="/admin/logs?level=<%= lv %>" class="<%= level === lv ? 'active' : '' %>"><%= lv %></a><% }) %>
+</div>
+<div class="table-wrap"><table>
+  <tr><th>Time</th><th>Level</th><th>Event</th><th>User</th><th>IP</th><th>Request</th><th>Details</th></tr>
+  <% logs.forEach(l => { %>
+  <tr><td class="mono"><%= l.time %></td><td><span class="lvl <%= l.level %>"><%= l.level %></span></td><td><%= l.event %></td><td><%= l.userId ?? '-' %></td><td class="mono"><%= l.ip %></td><td class="mono"><%= l.method %> <%= l.path %></td><td class="mono"><%= JSON.stringify(l.details) %></td></tr>
+  <% }) %>
+  <% if (!logs.length) { %><tr><td colspan="7" class="muted">No log entries.</td></tr><% } %>
+</table></div>
+<%- include('../partials/foot') %>

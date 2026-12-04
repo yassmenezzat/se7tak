@@ -1,0 +1,6 @@
+<div class="field">
+  <input class="input" type="password" id="<%= id %>" name="<%= name %>" placeholder="••••••••" autocomplete="<%= auto %>" required maxlength="128"<% if (locals.strength) { %> data-strength<% } %>>
+  <button type="button" class="icon-btn toggle-pw" data-toggle-pw="<%= id %>" aria-label="Show password">
+    <span class="eye-on"><%- icon('eye') %></span><span class="eye-off hidden"><%- icon('eyeOff') %></span>
+  </button>
+</div>

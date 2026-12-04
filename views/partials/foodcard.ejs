@@ -1,0 +1,9 @@
+<div class="food-card">
+  <a href="/dish/<%= d.id %>" class="img"><img src="<%= d.image %>" alt="<%= d.name %>" loading="lazy"></a>
+  <form method="post" action="/favorites/<%= d.id %>" class="heart-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="back" value="<%= back %>">
+    <button class="heart-btn <%= favs.has(d.id) ? 'on' : '' %>" type="submit" aria-label="<%= favs.has(d.id) ? 'Remove from favourites' : 'Add to favourites' %>"><%- icon('heart') %></button>
+  </form>
+  <a href="/dish/<%= d.id %>"><div class="name"><%= d.name %></div><div class="kcal"><%- icon('flame', 'xs') %> <%= d.calories %> kcal</div></a>
+</div>

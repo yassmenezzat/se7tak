@@ -1,0 +1,13 @@
+<div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-label="Menu">
+  <%- include('logo') %>
+  <a href="/home"><%- icon('home') %> Home</a>
+  <a href="/orders"><%- icon('bag') %> Your orders</a>
+  <a href="/cart"><%- icon('cart') %> Cart</a>
+  <a href="/tracker"><%- icon('tracker') %> Calorie Tracker</a>
+  <a href="/vouchers"><%- icon('ticket') %> Vouchers</a>
+  <a href="/profile"><%- icon('user') %> Profile</a>
+  <% if (currentUser.role === 'admin') { %><hr><a href="/admin"><%- icon('shield') %> Admin panel</a><% } %>
+  <hr>
+  <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit"><%- icon('logout') %> Logout</button></form>
+</aside>

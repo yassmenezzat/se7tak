@@ -1,0 +1,10 @@
+<nav class="admin-nav">
+  <%- include('../partials/logo') %>
+  <a href="/admin" class="<%= active === 'dash' ? 'active' : '' %>"><%- icon('shield', 'sm') %> Dashboard</a>
+  <a href="/admin/users" class="<%= active === 'users' ? 'active' : '' %>"><%- icon('users', 'sm') %> Users</a>
+  <a href="/admin/dishes" class="<%= active === 'dishes' ? 'active' : '' %>"><%- icon('fork', 'sm') %> Dishes</a>
+  <a href="/admin/logs" class="<%= active === 'logs' ? 'active' : '' %>"><%- icon('log', 'sm') %> Security logs</a>
+  <span class="grow"></span>
+  <a href="/home"><%- icon('home', 'sm') %> App</a>
+  <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn small outline" type="submit">Logout</button></form>
+</nav>

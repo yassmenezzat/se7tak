@@ -1,0 +1,6 @@
+<nav class="bottom-nav" aria-label="Main">
+  <a href="/home" class="<%= nav === 'home' ? 'active' : '' %>"><%- icon('home') %>Home</a>
+  <a href="/cart" class="<%= nav === 'cart' ? 'active' : '' %>"><%- icon('cart') %>Cart<% if (locals.cartCount) { %><span class="count"><%= cartCount %></span><% } %></a>
+  <a href="/tracker" class="<%= nav === 'tracker' ? 'active' : '' %>"><%- icon('tracker') %>Calorie Tracker</a>
+  <a href="/profile" class="<%= nav === 'profile' ? 'active' : '' %>"><%- icon('user') %>Profile</a>
+</nav>

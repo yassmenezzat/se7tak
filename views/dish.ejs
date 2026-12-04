@@ -1,0 +1,40 @@
+<%- include('partials/head', { appClass: 'no-nav' }) %>
+<div class="topbar">
+  <a href="/restaurant/<%= d.restaurant_id %>" class="icon-btn" aria-label="Back"><%- icon('back') %></a>
+  <div class="title"><%= d.name %></div>
+  <button type="button" class="icon-btn" data-share aria-label="Share"><%- icon('share') %></button>
+</div>
+<div class="dish-layout">
+<div class="hero"><img src="<%= d.image %>" alt="<%= d.name %>"></div>
+
+<div class="dish-info">
+<h1><%= d.name %></h1>
+<p class="muted">from <a class="blue" href="/restaurant/<%= d.restaurant_id %>"><%= d.restaurant %></a></p>
+<p class="desc"><%= d.description %></p>
+
+<h3>Nutritional Information</h3>
+<div class="nutri">
+  <div><small>Calories</small><b><%= d.calories %></b><span>kcal</span></div>
+  <div><small>Fat</small><b><%= d.fat %></b><span>grams</span></div>
+  <div><small>Protein</small><b><%= d.protein %></b><span>grams</span></div>
+</div>
+
+<form method="post" action="/cart/add">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="dish_id" value="<%= d.id %>">
+  <input type="hidden" name="back" value="/cart">
+  <label class="req"><%- icon('lines') %><span class="visually-hidden">Special requests</span>
+    <input name="note" maxlength="200" placeholder="Any special requests?">
+  </label>
+  <div class="buy-bar">
+    <div class="stepper" data-stepper data-price="<%= d.price %>">
+      <button type="button" data-step="-1" aria-label="Decrease"><%- icon('minus') %></button>
+      <input name="qty" type="number" min="1" max="20" value="1" aria-label="Quantity" inputmode="numeric">
+      <button type="button" data-step="1" aria-label="Increase"><%- icon('plus') %></button>
+    </div>
+    <button class="btn primary" type="submit">Add item <span data-total>EGP <%= fmt(d.price) %></span></button>
+  </div>
+</form>
+</div>
+</div>
+<%- include('partials/foot') %>

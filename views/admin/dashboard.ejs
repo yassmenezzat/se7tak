@@ -1,0 +1,24 @@
+<%- include('../partials/head', { appClass: 'wide' }) %>
+<%- include('_nav', { active: 'dash' }) %>
+<h1>Admin dashboard</h1>
+<p class="sub">Signed in as <%= currentUser.email %> (role: <b><%= currentUser.role %></b>)</p>
+<div class="stats">
+  <div class="stat"><small>Users</small><b><%= stats.users %></b></div>
+  <div class="stat"><small>Orders</small><b><%= stats.orders %></b></div>
+  <div class="stat"><small>Revenue</small><b><%= fmt(stats.revenue) %> EGP</b></div>
+  <div class="stat"><small>Locked accounts</small><b class="<%= stats.locked ? 'blue' : '' %>"><%= stats.locked %></b></div>
+</div>
+<h2>Security events (last 500)</h2>
+<div class="chip-list">
+  <% Object.entries(counts).forEach(([k, n]) => { %><span><b><%= n %></b> <%= k %></span><% }) %>
+  <% if (!Object.keys(counts).length) { %><span>No events yet</span><% } %>
+</div>
+<h2>Latest warnings &amp; alerts</h2>
+<div class="table-wrap"><table>
+  <tr><th>Time</th><th>Level</th><th>Event</th><th>IP</th><th>Path</th><th>Details</th></tr>
+  <% alerts.forEach(l => { %>
+  <tr><td class="mono"><%= l.time %></td><td><span class="lvl <%= l.level %>"><%= l.level %></span></td><td><%= l.event %></td><td class="mono"><%= l.ip %></td><td class="mono"><%= l.path %></td><td class="mono"><%= JSON.stringify(l.details) %></td></tr>
+  <% }) %>
+  <% if (!alerts.length) { %><tr><td colspan="6" class="muted">No warnings 🎉</td></tr><% } %>
+</table></div>
+<%- include('../partials/foot') %>

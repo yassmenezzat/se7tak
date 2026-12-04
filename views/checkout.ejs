@@ -1,0 +1,48 @@
+<%- include('partials/head', { appClass: 'no-nav' }) %>
+<div class="topbar"><%- include('partials/back', { backHref: '/cart' }) %><div class="title left"><%= cart.restaurant.name %></div></div>
+
+<div class="two-col">
+<div>
+<div class="map" aria-label="Delivery map">
+  <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img">
+    <rect width="400" height="200" fill="#f1eee4"/>
+    <g stroke="#e4e0d3" stroke-width="1">
+      <% for (let x = 0; x < 400; x += 22) { %><line x1="<%= x %>" y1="0" x2="<%= x + 30 %>" y2="200"/><% } %>
+      <% for (let y = 0; y < 200; y += 20) { %><line x1="0" y1="<%= y %>" x2="400" y2="<%= y + 8 %>"/><% } %>
+    </g>
+    <path d="M300 0 L400 0 L400 200 L330 200 Q340 140 300 120 Z" fill="#a8d5a0"/>
+    <path d="M270 40 L300 30 L295 80 L265 85 Z" fill="#b8ddb0"/>
+    <g fill="none" stroke="#f2c230" stroke-width="5" stroke-linecap="round">
+      <path d="M30 0 L120 120 L170 200"/><path d="M0 120 L120 165 L210 200"/>
+      <path d="M170 0 L110 150 L80 200"/><path d="M200 0 L180 200"/><path d="M90 60 L170 70 L190 85"/>
+    </g>
+    <circle cx="205" cy="98" r="22" fill="#1f4fdc" fill-opacity=".12" stroke="#1f4fdc" stroke-opacity=".3"/>
+    <path d="M205 110 s-10-9-10-16a10 10 0 0 1 20 0c0 7-10 16-10 16z" fill="#1f4fdc"/><circle cx="205" cy="94" r="3.5" fill="#fff"/>
+  </svg>
+</div>
+<div class="place"><%- icon('house') %> HOME OFFICE</div>
+
+<div class="eta">
+  <div class="sq"><%- icon('clock') %></div>
+  <div><small>Estimated arrival</small><div>Delivery arriving in <%= cart.restaurant.eta.split('-').pop() %></div></div>
+</div>
+
+</div>
+<form method="post" action="/checkout" class="side-panel">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <h3 class="mt0">Pay with</h3>
+  <div class="pay" role="radiogroup">
+    <label><input type="radio" name="payment" value="cash" checked><span class="tile"><%- icon('cash') %>Cash</span></label>
+    <label><input type="radio" name="payment" value="ap"><span class="tile"><%- icon('phone') %>A.P</span></label>
+    <label><input type="radio" name="payment" value="visa"><span class="tile"><%- icon('card') %>Visa</span></label>
+  </div>
+  <div class="summary">
+    <div class="row"><span>Subtotal</span><span>EGP <%= money(cart.subtotal) %></span></div>
+    <% if (cart.discount) { %><div class="row discount"><span>Discount (<%= cart.voucher.code %>)</span><span>- EGP <%= money(cart.discount) %></span></div><% } %>
+    <div class="row"><span>Delivery Fee</span><span>EGP <%= money(cart.fee) %></span></div>
+    <div class="total"><span>Total</span><b>EGP <%= money(cart.total) %></b></div>
+  </div>
+  <button class="btn primary block" type="submit">Place order <%- icon('cart') %></button>
+</form>
+</div>
+<%- include('partials/foot') %>

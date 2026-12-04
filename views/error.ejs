@@ -1,0 +1,12 @@
+<%- include('partials/head', { appClass: 'no-nav' }) %>
+<div class="err">
+  <div class="code"><%= status %></div>
+  <h2><%= status === 404 ? 'Page not found' : status === 403 ? 'Access denied' : status === 429 ? 'Slow down' : status >= 500 ? 'Server error' : 'Request error' %></h2>
+  <p class="muted"><%= message %></p>
+  <% if (ref) { %><p class="ref">Reference: <%= ref %></p><% } %>
+  <div class="stack">
+    <a href="/home" class="btn primary block">Go to Home</a>
+    <a href="/login" class="btn outline block">Log In</a>
+  </div>
+</div>
+<%- include('partials/foot') %>

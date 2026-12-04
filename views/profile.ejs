@@ -1,0 +1,33 @@
+<%- include('partials/head', { nav: 'profile' }) %>
+<div class="profile-head"><span class="mini"><%= currentUser.name.charAt(0).toUpperCase() %></span><h1>Profile</h1></div>
+
+<div class="profile-layout">
+<div class="card profile-card">
+<div class="big-avatar"><% if (currentUser.avatar) { %><img src="<%= currentUser.avatar %>" alt="Profile photo"><% } else { %><%= currentUser.name.charAt(0).toUpperCase() %><% } %></div>
+<p class="p-name"><%= currentUser.name %></p>
+<p class="p-mail"><%= currentUser.email %></p>
+
+<form class="avatar-form" method="post" action="/profile/avatar" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="avatar" class="btn link"><%- icon('upload', 'sm') %> Change photo</label>
+  <input id="avatar" class="visually-hidden" type="file" name="avatar" accept=".jpg,.jpeg,.png,.webp" data-autosubmit>
+</form>
+
+</div>
+<div>
+<a class="menu-item soft" href="/orders"><span class="sq"><%- icon('bag') %></span><span class="lbl">Your order</span><%- icon('chevron', 'chev') %></a>
+<a class="menu-item soft" href="/vouchers"><span class="sq"><%- icon('ticket') %></span><span class="lbl">Vouchers</span><%- icon('chevron', 'chev') %></a>
+<a class="menu-item soft" href="/rewards"><span class="sq"><%- icon('gift') %></span><span class="lbl">Rewards</span><%- icon('chevron', 'chev') %></a>
+<% if (currentUser.role === 'admin') { %>
+<a class="menu-item soft" href="/admin"><span class="sq"><%- icon('shield') %></span><span class="lbl">Admin panel</span><%- icon('chevron', 'chev') %></a>
+<% } %>
+<a class="menu-item" href="/help"><span class="plain"><%- icon('help') %></span><span class="lbl">Get help</span><%- icon('chevron', 'chev') %></a>
+<a class="menu-item" href="/about"><span class="plain"><%- icon('info') %></span><span class="lbl">About app</span><%- icon('chevron', 'chev') %></a>
+
+<form class="logout" method="post" action="/logout">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button type="submit">Logout</button>
+</form>
+</div>
+</div>
+<%- include('partials/foot', { nav: 'profile' }) %>

@@ -1,0 +1,37 @@
+<%- include('partials/head', { appClass: 'no-nav auth', authPage: true }) %>
+<div class="auth-wrap">
+<aside class="auth-brand">
+  <%- include('partials/logo') %>
+  <p>Eat smart. Live healthy.</p>
+  <ul><li>Healthy meals from top restaurants</li><li>Calories & nutrition for every dish</li><li>Daily calorie tracker</li></ul>
+</aside>
+<section class="auth-form">
+<div class="topbar"><a href="/login" class="icon-btn" aria-label="Back"><%- icon('back') %></a></div>
+<h1>Create Account</h1>
+<p class="sub">Join Se7Tak and start eating smart</p>
+
+<% if (errors.length) { %><div class="alert error" role="alert"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+
+<form method="post" action="/signup" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label class="caps-label" for="name">Full name</label>
+  <input class="input" id="name" name="name" placeholder="Adam" value="<%= form.name || '' %>" autocomplete="name" required maxlength="40">
+  <label class="caps-label" for="email">Email address</label>
+  <input class="input" type="email" id="email" name="email" placeholder="name@example.com" value="<%= form.email || '' %>" autocomplete="email" required maxlength="254">
+  <label class="caps-label" for="password">Password</label>
+  <%- include('partials/pwfield', { id: 'password', name: 'password', auto: 'new-password', strength: true }) %>
+  <div class="pw-meter"><span></span></div>
+  <ul class="pw-rules">
+    <li data-rule="len">8+ characters</li><li data-rule="upper">Uppercase letter</li>
+    <li data-rule="lower">Lowercase letter</li><li data-rule="num">Number</li>
+    <li data-rule="special">Special character</li><li data-rule="space">No spaces</li>
+  </ul>
+  <label class="caps-label" for="confirm">Confirm password</label>
+  <%- include('partials/pwfield', { id: 'confirm', name: 'confirm', auto: 'new-password' }) %>
+  <div class="row-right"></div>
+  <button class="btn primary block" type="submit">Sign Up</button>
+</form>
+<p class="bottom-link">Already a member? <a href="/login">Log in</a></p>
+</section>
+</div>
+<%- include('partials/foot') %>

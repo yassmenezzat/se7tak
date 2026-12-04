@@ -1,0 +1,29 @@
+<%- include('partials/head', { nav: 'home' }) %>
+<div class="topbar"><%- include('partials/back') %></div>
+<div class="section-head">
+  <div class="loc"><%- icon('pin') %> Current Location</div>
+  <%- include('partials/avatar') %>
+</div>
+<h1 class="mt"><%= cat.title %></h1>
+<p class="sub"><%= cat.sub %></p>
+
+<form method="get" action="/category/<%= cat.key %>" class="search-row" role="search">
+  <div class="field">
+    <span class="input-icon"><%- icon('search') %></span>
+    <input class="input with-icon" type="search" name="q" value="<%= q %>" placeholder="Search restaurants..." maxlength="50" aria-label="Search restaurants">
+  </div>
+  <input type="hidden" name="sort" value="<%= sort === 'rating' ? 'name' : 'rating' %>">
+  <button class="filter-btn" type="submit" aria-label="Sort by <%= sort === 'rating' ? 'name' : 'rating' %>" title="Sort by <%= sort === 'rating' ? 'name' : 'rating' %>"><%- icon('filter') %></button>
+</form>
+<% if (sort !== 'default') { %><p class="hint">Sorted by <%= sort %></p><% } %>
+
+<div class="rest-grid">
+<% if (!restaurants.length) { %><p class="muted">No restaurants found.</p><% } %>
+<% restaurants.forEach(r => { %>
+  <a class="rest-card" href="/restaurant/<%= r.id %>">
+    <div class="thumb"><img src="<%= r.image %>" alt="<%= r.name %>"><span class="badge-rate"><%- icon('star', 'xs fill') %><%= r.rating.toFixed(1) %></span></div>
+    <div class="info"><strong><%= r.name %></strong><small><%= r.tagline %> • <%= r.eta %></small><span class="pill-rate"><%= r.rating.toFixed(1) %></span></div>
+  </a>
+<% }) %>
+</div>
+<%- include('partials/foot', { nav: 'home' }) %>

@@ -1,0 +1,47 @@
+<%- include('partials/head', { nav: 'home' }) %>
+<section class="home-hero">
+  <div class="hero-txt">
+    <span class="caps-label blue">Hi <%= currentUser.name %> 👋</span>
+    <h1>Eat smart. <span class="blue">Live healthy.</span></h1>
+    <p class="sub">Order healthy meals from the best restaurants around you and track every calorie in one place.</p>
+  </div>
+<form method="get" action="/home" role="search" class="hero-search">
+  <div class="field">
+    <span class="input-icon"><%- icon('search') %></span>
+    <input class="input with-icon" type="search" name="q" value="<%= q %>" placeholder="Search healthy recipes..." maxlength="50" aria-label="Search">
+  </div>
+</form>
+</section>
+
+<% if (results) { %>
+  <h2>Results for “<%= q %>”</h2>
+  <% if (!results.dishes.length && !results.restaurants.length) { %>
+    <p class="muted">No dishes or restaurants match your search.</p>
+  <% } %>
+  <div class="rest-grid">
+  <% results.restaurants.forEach(r => { %>
+    <a class="rest-card" href="/restaurant/<%= r.id %>">
+      <div class="thumb"><img src="<%= r.image %>" alt=""><span class="badge-rate"><%- icon('star', 'xs fill') %><%= r.rating.toFixed(1) %></span></div>
+      <div class="info"><strong><%= r.name %></strong><small><%= r.tagline %> • <%= r.eta %></small></div>
+    </a>
+  <% }) %>
+  </div>
+  <% if (results.dishes.length) { %>
+    <div class="grid2 mt12">
+      <% results.dishes.forEach(d => { %><%- include('partials/foodcard', { d, back: '/home?q=' + encodeURIComponent(q) }) %><% }) %>
+    </div>
+  <% } %>
+<% } %>
+
+<div class="section-head"><h2>All Restaurants</h2><a class="link-caps" href="/category/burgers">See all</a></div>
+<div class="cats">
+  <% categories.forEach(c => { %>
+    <a class="cat" href="/category/<%= c.key %>"><div class="tile"><%- icon(c.icon) %></div><span><%= c.label %></span></a>
+  <% }) %>
+</div>
+
+<h2>Recommended</h2>
+<div class="grid2">
+  <% recommended.forEach(d => { %><%- include('partials/foodcard', { d, back: '/home' }) %><% }) %>
+</div>
+<%- include('partials/foot', { nav: 'home' }) %>

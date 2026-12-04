@@ -1,0 +1,24 @@
+<%- include('partials/head', { nav: 'profile' }) %>
+<div class="topbar"><%- include('partials/back', { backHref: '/profile' }) %><div class="title left">Your Orders</div><a href="/home" class="icon-btn dark" aria-label="Search"><%- icon('search') %></a></div>
+<% if (!orders.length) { %>
+  <div class="empty"><%- icon('bag') %><h2>No orders yet</h2><a href="/home" class="btn primary">Start ordering</a></div>
+<% } %>
+<div class="orders-grid">
+<% orders.forEach(o => { %>
+  <div class="order-card">
+    <div class="head">
+      <img src="<%= o.restaurant_image %>" alt="">
+      <div><%= o.restaurant %><small><%= fmtDate(o.created_at) %></small></div>
+      <span class="tag"><%= o.status %></span>
+    </div>
+    <hr class="dash">
+    <div class="amt"><small>Total amount</small><b><%= money(o.total) %> EGP</b></div>
+    <hr class="dash">
+    <div class="two">
+      <a class="btn outline" href="/orders/<%= o.id %>">Details</a>
+      <form method="post" action="/orders/<%= o.id %>/reorder"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn primary" type="submit">Reorder</button></form>
+    </div>
+  </div>
+<% }) %>
+</div>
+<%- include('partials/foot', { nav: 'profile' }) %>

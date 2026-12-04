@@ -1,0 +1,27 @@
+<%- include('partials/head', { appClass: 'no-nav auth', authPage: true }) %>
+<div class="auth-wrap">
+<aside class="auth-brand">
+  <%- include('partials/logo') %>
+  <p>Eat smart. Live healthy.</p>
+  <ul><li>Healthy meals from top restaurants</li><li>Calories & nutrition for every dish</li><li>Daily calorie tracker</li></ul>
+</aside>
+<section class="auth-form">
+<div class="topbar"><a href="/login" class="icon-btn" aria-label="Back"><%- icon('back') %></a></div>
+<h1>Forgot Password</h1>
+<p class="sub">Enter your email and we'll send you a reset link</p>
+<% if (sent) { %>
+  <div class="alert success">If an account exists for that email, a reset link has been sent. The link expires in 15 minutes.</div>
+  <p class="hint">Demo: the link is printed in the VS Code terminal where the server is running.</p>
+  <a href="/login" class="btn primary block">Back to Log In</a>
+<% } else { %>
+<form method="post" action="/forgot-password">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label class="caps-label" for="email">Email address</label>
+  <input class="input" type="email" id="email" name="email" placeholder="name@example.com" required maxlength="254">
+  <div class="row-right"></div>
+  <button class="btn primary block" type="submit">Send reset link</button>
+</form>
+<% } %>
+</section>
+</div>
+<%- include('partials/foot') %>
